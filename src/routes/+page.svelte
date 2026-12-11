@@ -101,28 +101,28 @@
 						class="row"
 					>
 						<GlitchText seq={190} class="title" text="MSIG Life" />
-						<GlitchText seq={198} class="what" text="Fullstack Developer" />
-						<GlitchText seq={216} class="when" text="2023 - Present" />
+						<GlitchText seq={198} class="what" text="Fullstack" />
+						<GlitchText seq={207} class="when" text="2023 - Present" />
 					</a>
 				</li>
 				<li>
 					<a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="row">
-						<GlitchText seq={228} class="title" text="Upwork" />
-						<GlitchText seq={234} class="what" text="Frontend Developer" />
-						<GlitchText seq={251} class="when" text="2022 - Present" />
+						<GlitchText seq={219} class="title" text="Upwork" />
+						<GlitchText seq={225} class="what" text="Frontend" />
+						<GlitchText seq={233} class="when" text="2022 - Present" />
 					</a>
 				</li>
 				<li>
 					<a href="https://selego.co" target="_blank" rel="noopener noreferrer" class="row">
-						<GlitchText seq={263} class="title" text="Selego" />
-						<GlitchText seq={269} class="what" text="Frontend Developer" />
-						<GlitchText seq={286} class="when" text="2022 - 2024" />
+						<GlitchText seq={245} class="title" text="Selego" />
+						<GlitchText seq={251} class="what" text="Frontend" />
+						<GlitchText seq={259} class="when" text="2022 - 2024" />
 					</a>
 				</li>
 			</ul>
 		</section>
 		<section id="projects" class="section">
-			<h2 class="label"><GlitchText seq={295} text="Featured" /></h2>
+			<h2 class="label"><GlitchText seq={268} text="Featured" /></h2>
 			<ul>
 				<li data-shot="0">
 					<a
@@ -131,8 +131,8 @@
 						rel="noopener noreferrer"
 						class="row"
 					>
-						<GlitchText seq={303} class="title" text="MXControl" />
-						<GlitchText seq={312} class="what" text="macOS app for Logitech MX devices" />
+						<GlitchText seq={276} class="title" text="MXControl" />
+						<GlitchText seq={285} class="what" text="macOS Logitech MX app" />
 						<svg
 							stroke="currentColor"
 							fill="none"
@@ -142,7 +142,7 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 							class="icon"
-							style:--d="665ms"
+							style:--d="617ms"
 							height="1em"
 							width="1em"
 							xmlns="http://www.w3.org/2000/svg"
@@ -156,8 +156,8 @@
 				</li>
 				<li data-shot="1">
 					<a href="https://bigfriend.fr/" target="_blank" rel="noopener noreferrer" class="row">
-						<GlitchText seq={340} class="title" text="BigFriend" />
-						<GlitchText seq={349} class="what" text="communication agencies community" />
+						<GlitchText seq={303} class="title" text="BigFriend" />
+						<GlitchText seq={312} class="what" text="Agency community" />
 						<svg
 							stroke="currentColor"
 							fill="none"
@@ -167,7 +167,7 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 							class="icon"
-							style:--d="732ms"
+							style:--d="665ms"
 							height="1em"
 							width="1em"
 							xmlns="http://www.w3.org/2000/svg"
@@ -186,8 +186,8 @@
 				</li>
 				<li data-shot="2">
 					<a href="https://lapor-mas.id" target="_blank" rel="noopener noreferrer" class="row">
-						<GlitchText seq={379} class="title" text="Lapormas" />
-						<GlitchText seq={387} class="what" text="fault reporting app for PT PLN" />
+						<GlitchText seq={327} class="title" text="Lapormas" />
+						<GlitchText seq={335} class="what" text="PLN fault reporting" />
 						<svg
 							stroke="currentColor"
 							fill="none"
@@ -197,7 +197,7 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 							class="icon"
-							style:--d="802ms"
+							style:--d="709ms"
 							height="1em"
 							width="1em"
 							xmlns="http://www.w3.org/2000/svg"
@@ -213,11 +213,11 @@
 			</ul>
 		</section>
 		<section class="section">
-			<h2 class="label"><GlitchText seq={412} text="Elsewhere" /></h2>
+			<h2 class="label"><GlitchText seq={352} text="Elsewhere" /></h2>
 			<ul class="links">
 				<li>
 					<a href="https://x.com/wiscaksono" target="_blank" rel="noopener noreferrer">
-						<GlitchText seq={421} text="X" />
+						<GlitchText seq={361} text="X" />
 					</a>
 				</li>
 				<li>
@@ -226,12 +226,12 @@
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						<GlitchText seq={422} text="LinkedIn" />
+						<GlitchText seq={362} text="LinkedIn" />
 					</a>
 				</li>
 				<li>
 					<a href="https://github.com/wiscaksono" target="_blank" rel="noopener noreferrer">
-						<GlitchText seq={430} text="GitHub" />
+						<GlitchText seq={370} text="GitHub" />
 					</a>
 				</li>
 			</ul>

@@ -6,7 +6,7 @@ export const INTRO_BASE = 120;
  * (excluding the Time component, which restarts from its own base).
  * Recompute this when page chunk texts change.
  */
-export const TOTAL_LETTERS = 436;
+export const TOTAL_LETTERS = 376;
 
 /**
  * Delay (ms) at which the clock note starts glitching in.
