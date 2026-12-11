@@ -1,10 +1,25 @@
 {
-	"installCommand": "corepack pnpm install",
-	"buildCommand": "corepack pnpm run build",
+	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"headers": [
 		{
-			"source": "/leaves.mp4",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+			"source": "/projects/:path*",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+		},
+		{
+			"source": "/fonts/:path*",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+		},
+		{
+			"source": "/favicon.svg",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+		},
+		{
+			"source": "/apple-touch-icon.png",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+		},
+		{
+			"source": "/opengraph-image.png",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
 		}
 	]
 }

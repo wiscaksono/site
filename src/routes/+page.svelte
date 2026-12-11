@@ -1,179 +1,365 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
-	import { SvelteSet } from 'svelte/reactivity';
-	import { createWebHaptics } from 'web-haptics/svelte';
+	import SmileyPin from '#lib/smiley/smiley-pin.svelte';
+	import GlitchText from '#lib/glitch/glitch-text.svelte';
+	import Pointer from '#lib/pointer/pointer.svelte';
+	import SelectionOverlay from '#lib/selection/selection-overlay.svelte';
+	import ShotsCanvas from '#lib/shots/shots-canvas.svelte';
+	import Time from '#lib/clock/time.svelte';
 
-	import Metadata from '#lib/components/metadata.svelte';
+	// Hover shots by index: 0-2 are projects, 3 is the name photo.
+	const shots = [
+		{ src: '/projects/mxcontrol.webp', title: 'MXControl' },
+		{ src: '/projects/bigfriend.webp', title: 'BigFriend' },
+		{ src: '/projects/lapormas.webp', title: 'Lapormas' },
+		{ src: '/projects/wisnu.webp', title: 'Wisnu Wicaksono', w: 260 }
+	];
 
-	const { trigger, destroy } = createWebHaptics();
-	onDestroy(destroy);
-
-	const TEXT = 'WISCAKSONO';
-	const FONT_MAP = {
-		Slant: () => import('figlet/importable-fonts/Slant.js').then((m) => m.default),
-		Ogre: () => import('figlet/importable-fonts/Ogre.js').then((m) => m.default),
-		'ANSI Shadow': () => import('figlet/importable-fonts/ANSI Shadow.js').then((m) => m.default),
-		Bloody: () => import('figlet/importable-fonts/Bloody.js').then((m) => m.default),
-		Ghost: () => import('figlet/importable-fonts/Ghost.js').then((m) => m.default),
-		Isometric1: () => import('figlet/importable-fonts/Isometric1.js').then((m) => m.default),
-		'3D-ASCII': () => import('figlet/importable-fonts/3D-ASCII.js').then((m) => m.default),
-		Banner: () => import('figlet/importable-fonts/Banner.js').then((m) => m.default),
-		Avatar: () => import('figlet/importable-fonts/Avatar.js').then((m) => m.default),
-		Doom: () => import('figlet/importable-fonts/Doom.js').then((m) => m.default),
-		'Larry 3D': () => import('figlet/importable-fonts/Larry 3D.js').then((m) => m.default),
-		'Slant Relief': () => import('figlet/importable-fonts/Slant Relief.js').then((m) => m.default),
-		'ANSI Regular': () => import('figlet/importable-fonts/ANSI Regular.js').then((m) => m.default),
-		Block: () => import('figlet/importable-fonts/Block.js').then((m) => m.default),
-		Colossal: () => import('figlet/importable-fonts/Colossal.js').then((m) => m.default),
-		Epic: () => import('figlet/importable-fonts/Epic.js').then((m) => m.default),
-		Rectangles: () => import('figlet/importable-fonts/Rectangles.js').then((m) => m.default),
-		Poison: () => import('figlet/importable-fonts/Poison.js').then((m) => m.default),
-		Lean: () => import('figlet/importable-fonts/Lean.js').then((m) => m.default),
-		Script: () => import('figlet/importable-fonts/Script.js').then((m) => m.default),
-		'3D Diagonal': () => import('figlet/importable-fonts/3D Diagonal.js').then((m) => m.default),
-		Banner3: () => import('figlet/importable-fonts/Banner3.js').then((m) => m.default),
-		'Banner3-D': () => import('figlet/importable-fonts/Banner3-D.js').then((m) => m.default),
-		Isometric2: () => import('figlet/importable-fonts/Isometric2.js').then((m) => m.default),
-		Isometric3: () => import('figlet/importable-fonts/Isometric3.js').then((m) => m.default),
-		Univers: () => import('figlet/importable-fonts/Univers.js').then((m) => m.default),
-		Acrobatic: () => import('figlet/importable-fonts/Acrobatic.js').then((m) => m.default),
-		Graceful: () => import('figlet/importable-fonts/Graceful.js').then((m) => m.default),
-		Crawford: () => import('figlet/importable-fonts/Crawford.js').then((m) => m.default),
-		Alpha: () => import('figlet/importable-fonts/Alpha.js').then((m) => m.default),
-		Wavy: () => import('figlet/importable-fonts/Wavy.js').then((m) => m.default),
-		'Small Isometric1': () => import('figlet/importable-fonts/Small Isometric1.js').then((m) => m.default),
-		Rozzo: () => import('figlet/importable-fonts/Rozzo.js').then((m) => m.default),
-		Nancyj: () => import('figlet/importable-fonts/Nancyj.js').then((m) => m.default)
-	} as const;
-	const FONTS = Object.keys(FONT_MAP) as (keyof typeof FONT_MAP)[];
-	const fontLoaders = FONT_MAP;
-
-	const INITIAL = `
-██╗    ██╗██╗███████╗ ██████╗ █████╗ ██╗  ██╗███████╗ ██████╗ ███╗   ██╗ ██████╗ 
-██║    ██║██║██╔════╝██╔════╝██╔══██╗██║ ██╔╝██╔════╝██╔═══██╗████╗  ██║██╔═══██╗
-██║ █╗ ██║██║███████╗██║     ███████║█████╔╝ ███████╗██║   ██║██╔██╗ ██║██║   ██║
-██║███╗██║██║╚════██║██║     ██╔══██║██╔═██╗ ╚════██║██║   ██║██║╚██╗██║██║   ██║
-╚███╔███╔╝██║███████║╚██████╗██║  ██║██║  ██╗███████║╚██████╔╝██║ ╚████║╚██████╔╝
- ╚══╝╚══╝ ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝`;
-
-	let currentFont = $state<keyof typeof FONT_MAP>('ANSI Shadow');
-	let art = $state(INITIAL.trimEnd());
-	let loading = $state(false);
-
-	let sectionEl = $state<HTMLElement | null>(null);
-	let codeEl = $state<HTMLElement | null>(null);
-
-	let figletInstance: typeof import('figlet').default | null = null;
-	const parsedFonts = new SvelteSet<string>();
-
-	async function getFiglet() {
-		if (figletInstance) return figletInstance;
-		const mod = await import('figlet');
-		figletInstance = (mod.default ?? mod) as typeof import('figlet').default;
-		return figletInstance;
-	}
-
-	async function ensureFont(figlet: typeof import('figlet').default, name: keyof typeof FONT_MAP) {
-		if (parsedFonts.has(name)) return;
-		const loader = fontLoaders[name];
-		if (!loader) return;
-		const fontData = await loader();
-		figlet.parseFont(name, fontData);
-		parsedFonts.add(name);
-	}
-
-	async function shuffle() {
-		trigger();
-		if (loading) return;
-		loading = true;
-		try {
-			const pool = FONTS.filter((f) => f !== currentFont);
-			const next = pool[Math.floor(Math.random() * pool.length)];
-			const figlet = await getFiglet();
-			await ensureFont(figlet, next);
-			const generated = figlet.textSync(TEXT, { font: next as never });
-			art = generated;
-			currentFont = next;
-		} catch {
-			// keep previous art on error
-		} finally {
-			loading = false;
-		}
-	}
-
-	function fit() {
-		if (!codeEl || !sectionEl) return;
-		// reset to CSS clamp then scale to target 60% width (sweet spot, not full bleed)
-		codeEl.style.fontSize = '';
-		const available = sectionEl.clientWidth - 16; // 1rem gutter
-		const needed = codeEl.scrollWidth;
-		if (needed === 0 || available <= 0) return;
-		const scale = available / needed;
-		if (Math.abs(scale - 1) < 0.02) return;
-		const computed = parseFloat(getComputedStyle(codeEl).fontSize);
-		if (isNaN(computed)) return;
-		const isSmall = scale > 1;
-		// small fonts fill 60-65%, large fonts fill ~92% to avoid huge
-		const target = isSmall ? 0.62 : 0.92;
-		const cappedScale = isSmall ? Math.min(scale, 2.2) : scale;
-		const next = computed * cappedScale * target;
-		const max = isSmall ? 14 : 20;
-		const clamped = Math.max(6, Math.min(next, max));
-		codeEl.style.fontSize = `${clamped}px`;
-	}
-
-	$effect(() => {
-		// re-run on art / element mount and window resize
-		void art;
-		void codeEl;
-		void sectionEl;
-		if (!codeEl || !sectionEl) return;
-		fit();
-		const ro = new ResizeObserver(() => fit());
-		ro.observe(sectionEl);
-		ro.observe(codeEl);
-		const onResize = () => fit();
-		window.addEventListener('resize', onResize);
-		return () => {
-			ro.disconnect();
-			window.removeEventListener('resize', onResize);
-		};
+	/** Structured data for search engines and link previews. Static content, safe to inject. */
+	const personJsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: 'Wisnu Wicaksono',
+		url: 'https://wiscaksono.com',
+		image: 'https://wiscaksono.com/opengraph-image.png',
+		jobTitle: 'Full-Stack Developer',
+		address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+		worksFor: { '@type': 'Organization', name: 'MSIG Life' },
+		sameAs: [
+			'https://x.com/wiscaksono',
+			'https://www.linkedin.com/in/wiscaksono',
+			'https://github.com/wiscaksono'
+		],
+		knowsAbout: ['React', 'Next.js', 'TypeScript', 'SvelteKit']
 	});
 </script>
 
-<Metadata
-	title="Wiscaksono"
-	description="Wisnu Wicaksono — Jakarta-based product builder shipping end-to-end products across web, backend, and iOS with TypeScript, React, Svelte, Go, and SwiftUI. Building Polaris core systems at Sinarmas MSIG Life."
-/>
+<svelte:head>
+	<title>Wisnu Wicaksono - Full-Stack Developer in Jakarta</title>
+	<meta
+		name="description"
+		content="Full-stack developer in Jakarta building web apps with React, Next.js, and TypeScript - currently at MSIG Life (Sinarmas MSIG), previously at Selego."
+	/>
+	<meta name="author" content="Wisnu Wicaksono" />
+	<meta name="robots" content="index, follow" />
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e" />
+	<link rel="canonical" href="https://wiscaksono.com/" />
+	<meta property="og:title" content="Wisnu Wicaksono - Full-Stack Developer in Jakarta" />
+	<meta
+		property="og:description"
+		content="Jakarta-based full-stack developer crafting web experiences with React, Next.js, and TypeScript. Currently at MSIG Life (Sinarmas MSIG), ex-Selego, freelance on Upwork."
+	/>
+	<meta property="og:url" content="https://wiscaksono.com/" />
+	<meta property="og:site_name" content="Wiscaksono" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://wiscaksono.com/opengraph-image.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Yellow smiley enamel pin cropped in the corner of a dark background"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:creator" content="@wiscaksono" />
+	<meta name="twitter:title" content="Wisnu Wicaksono - Full-Stack Developer in Jakarta" />
+	<meta
+		name="twitter:description"
+		content="Jakarta-based full-stack developer crafting web experiences with React, Next.js, and TypeScript. Currently at MSIG Life (Sinarmas MSIG), ex-Selego, freelance on Upwork."
+	/>
+	<meta name="twitter:image" content="https://wiscaksono.com/opengraph-image.png" />
+	<meta
+		name="twitter:image:alt"
+		content="Yellow smiley enamel pin cropped in the corner of a dark background"
+	/>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html '<script type="application/ld+json">' + personJsonLd + '</script>'}
+</svelte:head>
 
-<section bind:this={sectionEl} class="@container flex grow flex-col items-center justify-center space-y-2.5 overflow-hidden px-2 md:space-y-5">
-	{#key art}
-		<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-		<code
-			bind:this={codeEl}
-			role="button"
-			tabindex="0"
-			title="Click to shuffle — {currentFont}"
-			aria-label="Shuffle ASCII art, current font {currentFont}"
-			aria-busy={loading}
-			onclick={shuffle}
-			onkeydown={(e) => {
-				if (e.key === 'Enter' || e.key === ' ') {
-					e.preventDefault();
-					shuffle();
-				}
-			}}
-			class="block max-w-dvw cursor-pointer touch-manipulation overflow-hidden text-[clamp(0.32rem,1.05vw,0.85rem)] leading-[1.09] tracking-[-0.04em] whitespace-pre transition-opacity select-none hover:opacity-80 lg:text-[clamp(0.35rem,0.95cqi,0.9rem)] {loading
-				? 'pointer-events-none opacity-50'
-				: ''}"
-		>
-			{art}
-		</code>
-	{/key}
-
-	<p class="sr-only">Wisnu Wicaksono</p>
-
-	<div class="text-center">
-		<p>Jakarta-based. Building products end-to-end — web, backend, iOS.</p>
+<main class="page">
+	<ShotsCanvas {shots} class="shots" />
+	<div class="column">
+		<SelectionOverlay />
+		<h1 class="name" data-shot="3" data-pointer="magnet">
+			<GlitchText seq={0} text="Wisnu Wicaksono" />
+		</h1>
+		<p class="bio">
+			<GlitchText
+				seq={14}
+				text="I'm a full-stack developer based in Jakarta, Indonesia, building engaging interfaces for the web. In my spare time I explore tech-related stuff, play video games, watch movies, and of course doom scroll."
+			/>
+		</p>
+		<section class="section">
+			<h2 class="label"><GlitchText seq={186} text="Work" /></h2>
+			<ul>
+				<li>
+					<a
+						href="https://www.msiglife.co.id"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="row"
+					>
+						<GlitchText seq={190} class="title" text="MSIG Life" />
+						<GlitchText seq={198} class="what" text="Fullstack Developer" />
+						<GlitchText seq={216} class="when" text="2023 - Present" />
+					</a>
+				</li>
+				<li>
+					<a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="row">
+						<GlitchText seq={228} class="title" text="Upwork" />
+						<GlitchText seq={234} class="what" text="Frontend Developer" />
+						<GlitchText seq={251} class="when" text="2022 - Present" />
+					</a>
+				</li>
+				<li>
+					<a href="https://selego.co" target="_blank" rel="noopener noreferrer" class="row">
+						<GlitchText seq={263} class="title" text="Selego" />
+						<GlitchText seq={269} class="what" text="Frontend Developer" />
+						<GlitchText seq={286} class="when" text="2022 - 2024" />
+					</a>
+				</li>
+			</ul>
+		</section>
+		<section id="projects" class="section">
+			<h2 class="label"><GlitchText seq={295} text="Featured" /></h2>
+			<ul>
+				<li data-shot="0">
+					<a
+						href="https://github.com/wiscaksono/MXControl"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="row"
+					>
+						<GlitchText seq={303} class="title" text="MXControl" />
+						<GlitchText seq={312} class="what" text="macOS app for Logitech MX devices" />
+						<svg
+							stroke="currentColor"
+							fill="none"
+							stroke-width="2"
+							viewBox="0 0 24 24"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							class="icon"
+							style:--d="665ms"
+							height="1em"
+							width="1em"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"
+							></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path
+								d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+							></path>
+						</svg>
+					</a>
+				</li>
+				<li data-shot="1">
+					<a href="https://bigfriend.fr/" target="_blank" rel="noopener noreferrer" class="row">
+						<GlitchText seq={340} class="title" text="BigFriend" />
+						<GlitchText seq={349} class="what" text="communication agencies community" />
+						<svg
+							stroke="currentColor"
+							fill="none"
+							stroke-width="2"
+							viewBox="0 0 24 24"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							class="icon"
+							style:--d="732ms"
+							height="1em"
+							width="1em"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path d="M18 22H4a2 2 0 0 1-2-2V6"></path><path
+								d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"
+							></path><circle cx="12" cy="8" r="2"></circle><rect
+								width="16"
+								height="16"
+								x="6"
+								y="2"
+								rx="2"
+							></rect>
+						</svg>
+					</a>
+				</li>
+				<li data-shot="2">
+					<a href="https://lapor-mas.id" target="_blank" rel="noopener noreferrer" class="row">
+						<GlitchText seq={379} class="title" text="Lapormas" />
+						<GlitchText seq={387} class="what" text="fault reporting app for PT PLN" />
+						<svg
+							stroke="currentColor"
+							fill="none"
+							stroke-width="2"
+							viewBox="0 0 24 24"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							class="icon"
+							style:--d="802ms"
+							height="1em"
+							width="1em"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"
+							></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"
+							></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"
+							></path><path d="M11 3H9"></path>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</section>
+		<section class="section">
+			<h2 class="label"><GlitchText seq={412} text="Elsewhere" /></h2>
+			<ul class="links">
+				<li>
+					<a href="https://x.com/wiscaksono" target="_blank" rel="noopener noreferrer">
+						<GlitchText seq={421} text="X" />
+					</a>
+				</li>
+				<li>
+					<a
+						href="https://www.linkedin.com/in/wiscaksono"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<GlitchText seq={422} text="LinkedIn" />
+					</a>
+				</li>
+				<li>
+					<a href="https://github.com/wiscaksono" target="_blank" rel="noopener noreferrer">
+						<GlitchText seq={430} text="GitHub" />
+					</a>
+				</li>
+			</ul>
+		</section>
+		<p class="note"><Time /></p>
 	</div>
-</section>
+	<div aria-hidden="true" class="pin-clip">
+		<SmileyPin
+			frame={[-1.1, 0.6, -0.48, 1.25]}
+			radius="var(--home-pin-r)"
+			turn={600}
+			lightKey={[-0.38, 0.38, 0.09]}
+			class="home-plastic"
+			flatClassName="home-pin"
+		/>
+	</div>
+</main>
+<Pointer />
+
+<style>
+	.page {
+		--home-pin: #1590ff;
+		--home-fr: clamp(150px, calc(33.3vw - 190px), 380px);
+		--home-pin-r: calc(var(--home-fr) * 0.84);
+		background: var(--home-bg);
+		min-height: 100svh;
+		color: var(--home-fg);
+		color-scheme: light dark;
+		flex-direction: column;
+		font-size: 15px;
+		line-height: 1.55;
+		display: flex;
+		position: relative;
+	}
+	.column {
+		isolation: isolate;
+		width: 100%;
+		max-width: 618px;
+		padding: 96px 24px calc(var(--home-fr) + 40px);
+		margin: 0 auto;
+		position: relative;
+	}
+	@media (min-width: 1024px) {
+		.column {
+			text-shadow: 0 0 1.5px var(--home-bg);
+			filter: drop-shadow(0 0 4px var(--home-bg));
+			padding-top: 120px;
+			padding-bottom: 64px;
+		}
+	}
+	.name {
+		font-weight: 500;
+		width: fit-content;
+	}
+	.bio {
+		color: var(--home-muted);
+		text-wrap: pretty;
+		margin-top: 14px;
+	}
+	.section {
+		margin-top: 31px;
+	}
+	.label {
+		color: var(--home-muted);
+		margin-bottom: 7px;
+	}
+	.row {
+		align-items: baseline;
+		gap: 0 8px;
+		padding: 2px 0;
+		display: flex;
+	}
+	:global(.title) {
+		flex: none;
+	}
+	:global(.what) {
+		min-width: 0;
+		color: var(--home-muted);
+	}
+	:global(.when) {
+		color: var(--home-muted);
+		font-variant-numeric: tabular-nums;
+		flex: none;
+		margin-left: auto;
+		padding-left: 16px;
+	}
+	.icon {
+		width: 16px;
+		height: 16px;
+		color: var(--home-icon);
+		animation: pop 0.23s steps(1, end) var(--d) backwards;
+		flex: none;
+		align-self: center;
+		margin-left: auto;
+	}
+	.links {
+		flex-wrap: wrap;
+		gap: 2px 24px;
+		display: flex;
+	}
+	.links a {
+		display: inline-block;
+	}
+	.note {
+		min-height: 1.55em;
+		color: var(--home-muted);
+		margin-top: 36px;
+		font-size: 14px;
+	}
+	.column a:focus-visible {
+		outline-offset: 2px;
+		border-radius: 4px;
+		outline: 2px solid #0a84ff;
+	}
+	.pin-clip {
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+	}
+	@media (max-width: 1023px) {
+		.column {
+			padding-bottom: 64px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.icon {
+			animation: none;
+		}
+	}
+</style>

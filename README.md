@@ -1,29 +1,38 @@
-# Wisnu's Homepage
+# clone-web
 
-## Preview
+Personal one-page site for Wisnu Wicaksono. Built with SvelteKit, ported from a Next.js design and restyled with a volumetric smiley.
 
-![Preview 1](./static/preview-1.png)
+## Run
 
-## Stack
-
-- [Svelte Kit](https://svelte.dev/) - The fastest way to build Svelte apps.
-- [Lucia Auth](https://lucia-auth.com/) - Authentication from scratch.
-- [mdsvex](https://mdsvex.pngwn.io/) - Markdown preprocessor.
-- [Drizzle ORM](https://orm.drizzle.team/) - Drizzle ORM is a headless TypeScript ORM with a head. 🐲
-- [Tailwind CSS](https://tailwindcss.com) - A utility-first CSS framework packed with classes that can be composed to build any design, directly in your markup.
-
-## Running Locally
-
-```bash
-git clone https://github.com/wiscaksono/wiscaksono-sv
-cd wiscaksono-sv
-cp .env.example .env
+```sh
 pnpm install
 pnpm dev
 ```
 
-## License
+Open http://localhost:5173.
 
-1. You are free to use this code as inspiration.
-2. Please do not copy it directly.
-3. Crediting the author is appreciated.
+For production, deploy to Vercel. The `@sveltejs/adapter-vercel` adapter builds the serverless output. Cache headers for static assets live in `vercel.json`.
+
+## Verify
+
+```sh
+pnpm check
+pnpm lint
+pnpm build
+```
+
+## Structure
+
+- `src/routes/+page.svelte`: page content, glitch letter sequence numbers
+- `src/lib/glitch`: glitch text renderer and timing constants
+- `src/lib/smiley`: WebGL smiley engine, attached to the canvas
+- `src/lib/shots`: project screenshot windows on hover
+- `src/lib/clock`: Jakarta clock and time note
+- `src/lib/selection`: custom text selection bands and handles
+- `src/lib/pointer`: custom cursor with magnetic highlight
+
+## Notes
+
+- Glitch `seq` values on the page are cumulative letter counts. Recompute them when chunk texts change.
+- The smiley light direction is the `lightKey` prop passed from the page component.
+- The smiley is hidden below 1024px viewport width.
