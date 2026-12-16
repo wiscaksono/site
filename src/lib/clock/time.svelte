@@ -41,8 +41,7 @@
 				.filter(
 					(anim) =>
 						!rootEl.contains(
-							((anim.effect as unknown as { target?: Element | null } | null)?.target ??
-								null) as Element
+							(anim.effect as unknown as { target?: Element | null } | null)?.target ?? null
 						)
 				);
 			if (others.some((a) => a.startTime === null)) return;
